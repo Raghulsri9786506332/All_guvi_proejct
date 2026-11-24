@@ -1,0 +1,9 @@
+Python: 3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]
+Path: C:\Users\thara\AppData\Local\Programs\Python\Python313\python.exe
+  OK  pandas
+  OK  numpy
+  OK  sklearn
+  OK  xgboost
+  OK  streamlit
+  OK  plotly
+  OK  joblib
