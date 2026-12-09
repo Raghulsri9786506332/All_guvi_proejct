@@ -1,106 +1,107 @@
-# DS_NutriClass: Food Classification Using Nutritional Data
+# NutriClass: Food Classification Using Nutritional Data
 
-## Project Overview
-This project classifies food items into different categories (e.g., Fruits, Vegetables, Grains, Proteins, Dairy) based on their nutritional content using machine learning algorithms.
+> Multi-class food classification using 11 nutritional features and 7 ML models trained on 75,000 real samples.
 
-## Features
-- **Data Processing**: Clean and preprocess nutritional data
-- **Feature Engineering**: Extract meaningful features from nutritional values
-- **ML Models**: Multiple classification algorithms (Random Forest, SVM, XGBoost)
-- **Web Interface**: Streamlit app for real-time predictions
-- **Visualizations**: Interactive EDA and model performance charts
+---
+
+## Quick Start
+
+```cmd
+cd /d "d:\Raghul guvi\All_guvi_proejct\DS_NutriClass"
+streamlit run app.py
+```
+Then open: **http://localhost:8501**
+
+Or double-click: `START_PROJECT.bat`
+
+---
+
+## Project Summary
+
+| Property | Value |
+|----------|-------|
+| Dataset | 75,000 rows, 10 food classes |
+| Features | 11 nutritional attributes |
+| Best Model | Random Forest (98.65% accuracy) |
+| Models Trained | 7 |
+| Target | Food_Name (exact food classification) |
+
+---
+
+## Model Results
+
+| Model | Test Accuracy | F1 Score |
+|-------|---------------|----------|
+| **Random Forest** | **98.65%** | **98.58%** |
+| XGBoost | 98.08% | 97.99% |
+| Gradient Boosting | 96.92% | 96.85% |
+| SVM | 93.65% | 93.13% |
+| Decision Tree | 93.08% | 93.09% |
+| KNN | 92.69% | 92.51% |
+| Logistic Regression | 92.12% | 91.82% |
+
+---
+
+## Features (11 Nutritional Attributes)
+
+Calories, Protein, Fat, Carbs, Sugar, Fiber, Sodium, Cholesterol, Glycemic_Index, Water_Content, Serving_Size
+
+---
 
 ## Project Structure
+
 ```
 DS_NutriClass/
-├── data/
-│   ├── raw/              # Raw nutritional data
-│   └── processed/        # Processed datasets
-├── models/               # Trained model files
+├── app.py                  # Streamlit web application
+├── train_real_data.py      # Training script (75k real dataset)
+├── PROJECT_REPORT.md       # Full project report
+├── requirements.txt        # Dependencies
+├── START_PROJECT.bat       # One-click launcher
 ├── src/
-│   ├── data_loader.py    # Data loading utilities
-│   ├── preprocessor.py   # Data preprocessing
-│   ├── feature_eng.py    # Feature engineering
-│   ├── train_model.py    # Model training
-│   └── predictor.py      # Prediction utilities
-├── notebooks/            # Jupyter notebooks for EDA
-├── app.py               # Streamlit web application
-├── requirements.txt     # Python dependencies
-└── README.md           # Project documentation
+│   ├── predictor.py        # Prediction module
+│   ├── preprocessor.py     # Preprocessing module
+│   ├── data_loader.py      # Data loading module
+│   └── train_model.py      # Model training module
+└── models/
+    ├── random_forest_model.pkl     (Best - 98.65%)
+    ├── xgboost_model.pkl           (98.08%)
+    ├── gradient_boosting_model.pkl (96.92%)
+    ├── svm_model.pkl               (93.65%)
+    ├── decision_tree_model.pkl     (93.08%)
+    ├── knn_model.pkl               (92.69%)
+    ├── logistic_regression_model.pkl (92.12%)
+    ├── scaler.pkl
+    ├── imputer.pkl
+    ├── label_encoder.pkl
+    └── model_comparison.csv
 ```
 
-## Installation
+---
 
-```bash
-# Create virtual environment
-python -m venv venv
+## Install Dependencies
 
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
-# On Linux/Mac:
-source venv/bin/activate
-
-# Install dependencies
+```cmd
 pip install -r requirements.txt
 ```
 
-## Usage
+---
 
-### 1. Train the Model
-```bash
-python src/train_model.py
+## Retrain Models
+
+```cmd
+cd /d "d:\Raghul guvi\All_guvi_proejct\DS_NutriClass"
+python train_real_data.py
 ```
+Takes ~40-60 minutes on 75,000 rows.
 
-### 2. Run the Web Application
-```bash
-streamlit run app.py
-```
+---
 
-### 3. Make Predictions
-```python
-from src.predictor import FoodClassifier
+## Tech Stack
 
-classifier = FoodClassifier()
-result = classifier.predict(calories=150, protein=8, carbs=20, fat=5, fiber=3)
-print(f"Food Category: {result}")
-```
+Python | scikit-learn | XGBoost | Streamlit | Pandas | NumPy | Plotly
 
-## Dataset
-The project uses nutritional data with the following features:
-- Calories
-- Protein (g)
-- Carbohydrates (g)
-- Fat (g)
-- Fiber (g)
-- Sugar (g)
-- Sodium (mg)
-- Vitamins & Minerals
+---
 
-## Models
-- **Random Forest Classifier**
-- **Support Vector Machine (SVM)**
-- **XGBoost**
-- **Neural Network (Optional)**
+## GitHub
 
-## Results
-- Accuracy: ~92%
-- F1-Score: ~0.90
-- Precision: ~0.91
-- Recall: ~0.89
-
-## Technologies Used
-- Python 3.8+
-- scikit-learn
-- pandas
-- numpy
-- matplotlib
-- seaborn
-- streamlit
-- xgboost
-
-## License
-MIT License
-
-## Author
-Data Science Project - Food Classification
+https://github.com/Raghulsri9786506332/All_guvi_proejct

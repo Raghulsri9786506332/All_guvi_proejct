@@ -1,0 +1,7 @@
+Loading dataset...
+Shape: (73999, 16)
+imputer.pkl  -> fitted on 11 features
+scaler.pkl   -> fitted on 11 features
+label_encoder -> 10 classes: [np.str_('Apple'), np.str_('Banana'), np.str_('Burger'), np.str_('Donut'), np.str_('Ice Cream'), np.str_('Pasta'), np.str_('Pizza'), np.str_('Salad'), np.str_('Steak'), np.str_('Sushi')]
+
+Done! Restart the Streamlit app now.
